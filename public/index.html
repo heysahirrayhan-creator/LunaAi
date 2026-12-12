@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020"><title>Luna — Mysterious AI Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>luna<span class="brand-light">.ai</span></span></a>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="side-link active"><span>◫</span> AI Assistant</button>
+      <button class="side-link" id="historyButton"><span>◷</span> Recent chats</button>
+      <div class="side-spacer"></div>
+      <div class="upgrade-card"><div class="upgrade-icon">✧</div><strong>Unlock more with Pro</strong><p>More messages, longer conversations and priority access.</p><button id="upgradeButton">Explore Pro <span>↗</span></button></div>
+      <div class="profile"><div class="avatar"><img src="/luna-avatar.svg" alt="Luna"></div><div><strong>Luna AI</strong><small>Free plan</small></div><span class="profile-dots">···</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong>Luna AI</strong></div><div class="top-actions"><span class="status-dot"></span><span class="online-label">Luna is online</span><button class="theme-button" id="themeButton" aria-label="Toggle theme">☼</button></div></header>
+      <section class="chat-layout">
+        <div class="welcome" id="welcome">
+          <div class="luna-hero"><div class="luna-orbit"><img src="/luna-avatar.svg" alt="Luna, your AI companion"></div><div><div class="eyebrow"><span class="sparkle">✦</span> YOUR MYSTERIOUS AI COMPANION</div><div class="luna-name">LUNA <span>● ONLINE</span></div><p class="luna-tagline">A little mystery. A lot of answers.</p></div></div>
+          <h1>Ask me anything.<br><span>I’m listening.</span></h1>
+          <p class="welcome-copy">I'm Luna. Ask me anything in Bangla or English. I'll answer with a little mystery — and you can listen to my voice, too.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" data-prompt="Give me five creative ideas for a website."><span class="suggestion-icon violet">✧</span><span><strong>Creative ideas</strong><small>Explore something new</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Explain a difficult topic in simple words."><span class="suggestion-icon blue">⌘</span><span><strong>Learn anything</strong><small>Make complex topics simple</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Help me plan my next project."><span class="suggestion-icon pink">◈</span><span><strong>Plan a project</strong><small>Turn ideas into action</small></span><b>↗</b></button>
+            <button class="suggestion" data-prompt="Tell me an interesting fact."><span class="suggestion-icon green">✳</span><span><strong>Surprise me</strong><small>Discover something curious</small></span><b>↗</b></button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+        <div class="composer-wrap"><div class="composer"><textarea id="promptInput" rows="1" placeholder="Talk to Luna…" aria-label="Message Luna"></textarea><div class="composer-bottom"><div class="composer-hint"><span>↵</span> Enter to send · Shift + Enter for a new line</div><button class="send-button" id="sendButton" aria-label="Send message">↑</button></div></div><div class="usage-line"><span id="usageText">Free plan · checking usage…</span><span>Powered by OpenAI</span></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
