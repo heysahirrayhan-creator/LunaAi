@@ -1,0 +1,10 @@
+{
+  "name": "luna-ai-wordpress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Luna AI companion chatbot with WordPress embed plugin",
+  "main": "server.js",
+  "scripts": {"start": "node server.js", "dev": "node --watch server.js"},
+  "dependencies": {"dotenv": "^16.4.7", "express": "^4.21.2", "express-rate-limit": "^7.5.0", "openai": "^4.77.0"},
+  "engines": {"node": ">=20"}
+}
