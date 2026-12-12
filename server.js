@@ -1,19 +1,25 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const OpenAI = require('openai');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 const FREE_DAILY_LIMIT = Number(process.env.FREE_DAILY_LIMIT || 10);
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+let openaiClient;
+
+function getOpenAIClient() {
+  if (!process.env.OPENAI_API_KEY) return null;
+  if (!openaiClient) openaiClient = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  return openaiClient;
+}
 
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '30kb' }));
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'public')));
 app.use('/api/', rateLimit({ windowMs: 60 * 1000, limit: 20, standardHeaders: 'draft-7', legacyHeaders: false }));
 
-// Demo-only in-memory quota. Replace with persistent user-based storage for production.
+// Demo-only in-memory quota. Serverless instances do not share this counter.
 const dailyUsage = new Map();
 function usageFor(key) {
   const today = new Date().toISOString().slice(0, 10);
@@ -33,7 +39,8 @@ app.get('/api/status', (req, res) => {
 
 app.post('/api/chat', async (req, res) => {
   try {
-    if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: 'Luna AI is not configured yet. Add your OpenAI API key to the server environment.' });
+    const openai = getOpenAIClient();
+    if (!openai) return res.status(503).json({ error: 'Luna AI is not configured yet. Add OPENAI_API_KEY in Vercel Project Settings → Environment Variables, then redeploy.' });
     const { messages } = req.body || {};
     if (!Array.isArray(messages) || messages.length === 0 || messages.length > 20) return res.status(400).json({ error: 'Please send between 1 and 20 chat messages.' });
     const cleanMessages = messages.map(m => ({ role: m.role, content: String(m.content || '').slice(0, 4000) }));
@@ -53,10 +60,18 @@ app.post('/api/chat', async (req, res) => {
     usage.count += 1;
     res.json({ reply: completion.choices[0]?.message?.content || 'I could not create a response. Please try again.', used: usage.count, limit: FREE_DAILY_LIMIT, remaining: Math.max(0, FREE_DAILY_LIMIT - usage.count) });
   } catch (error) {
-    console.error('Chat API error:', error.message);
+    console.error('Chat API error:', error);
     res.status(500).json({ error: 'Something went wrong while generating a response. Please try again.' });
   }
 });
 
 app.get('/health', (_req, res) => res.json({ ok: true }));
-app.listen(PORT, () => console.log(`Luna AI is running on http://localhost:${PORT}`));
+
+// Vercel imports this Express app as a serverless function.
+// Keep the listener only for local / traditional Node hosting.
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log(`Luna AI is running on http://localhost:${PORT}`));
+}
+
+module.exports = app;
